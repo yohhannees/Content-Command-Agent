@@ -1,0 +1,26 @@
+{
+  "name": "social-post-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local AI-powered social post studio for X, Bluesky, Mastodon, and LinkedIn-ready drafts.",
+  "scripts": {
+    "status": "node src/index.js status",
+    "generate": "node src/index.js generate",
+    "approve": "node src/index.js approve",
+    "post": "node src/index.js post",
+    "once": "node src/index.js once",
+    "auto": "node src/index.js auto",
+    "ui": "node src/server.js",
+    "check": "node --check src/index.js && node --check src/server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@atproto/api": "^0.20.7",
+    "dotenv": "^17.4.2",
+    "openai": "^6.39.1",
+    "twitter-api-v2": "^1.29.0"
+  }
+}

@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Content Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+
+      <!-- ══════════════════════════════════════════════════════════
+           SIDEBAR
+      ══════════════════════════════════════════════════════════ -->
+      <aside class="sidebar">
+
+        <!-- Brand -->
+        <div class="sidebar-brand">
+          <p class="eyebrow">Social Post Studio</p>
+          <h1>Content<br>Command</h1>
+          <div class="sidebar-badge">
+            <span class="live-dot">Local</span>
+            <button id="refreshBtn" type="button" title="Refresh">↺</button>
+          </div>
+        </div>
+
+        <!-- Stats 2×2 -->
+        <div class="sidebar-stats">
+          <div class="sidebar-stat s1">
+            <div class="sidebar-stat-icon">📝</div>
+            <div class="sidebar-stat-label">Drafts</div>
+            <strong id="draftCount">0</strong>
+          </div>
+          <div class="sidebar-stat s2">
+            <div class="sidebar-stat-icon">✅</div>
+            <div class="sidebar-stat-label">Approved</div>
+            <strong id="approvedCount">0</strong>
+          </div>
+          <div class="sidebar-stat s3">
+            <div class="sidebar-stat-icon">🚀</div>
+            <div class="sidebar-stat-label">Posted</div>
+            <strong id="postedCount">0</strong>
+          </div>
+          <div class="sidebar-stat s4">
+            <div class="sidebar-stat-icon">📅</div>
+            <div class="sidebar-stat-label">Today</div>
+            <strong id="todayCount">0</strong>
+          </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="sidebar-status">
+          <div class="sidebar-section-title">System Status</div>
+          <div class="system-row" aria-label="Configuration status">
+            <span id="openaiState"    class="state">OpenAI</span>
+            <span id="xState"         class="state">X</span>
+            <span id="blueskyState"   class="state">Bluesky</span>
+            <span id="mastodonState"  class="state">Mastodon</span>
+            <span id="telegramState"  class="state">Telegram</span>
+            <span id="discordState"   class="state">Discord</span>
+            <span id="linkedinState"  class="state">LinkedIn</span>
+            <span id="threadsState"   class="state">Threads</span>
+            <span id="instagramState" class="state">Instagram</span>
+            <span id="facebookState"  class="state">Facebook</span>
+            <span id="youtubeState"   class="state">YouTube</span>
+            <span id="redditState"    class="state">Reddit</span>
+            <span id="tiktokState"    class="state">TikTok</span>
+            <span id="autoState"      class="state">Auto</span>
+            <span id="imageState"     class="state">Images</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-tab="run" type="button">
+            <span class="nav-icon">⚡</span><span>Run</span>
+          </button>
+          <button class="nav-item" data-tab="posts" type="button">
+            <span class="nav-icon">📝</span><span>Posts</span>
+          </button>
+          <button class="nav-item" data-tab="channels" type="button">
+            <span class="nav-icon">📡</span><span>Channels</span>
+          </button>
+          <button class="nav-item" data-tab="settings" type="button">
+            <span class="nav-icon">⚙️</span><span>Settings</span>
+          </button>
+        </nav>
+
+      </aside>
+
+      <!-- ══════════════════════════════════════════════════════════
+           MAIN CONTENT
+      ══════════════════════════════════════════════════════════ -->
+      <main class="main-content">
+
+        <!-- ── Tab: Run ─────────────────────────────────────────── -->
+        <div class="tab-panel active" data-tab="run">
+          <div class="run-split">
+
+            <section class="panel" aria-label="Run controls">
+              <div class="panel-head">
+                <h2>⚡ Run</h2>
+                <span id="runHint">Keep dry run on until ready to go live.</span>
+              </div>
+              <form id="runForm" class="run-grid">
+                <label>
+                  Count
+                  <input id="countInput" type="number" min="1" max="20" value="10" />
+                </label>
+                <label>
+                  Topic
+                  <input id="topicInput" type="text" placeholder="AI agents, Web3 dev, vibe coding…" />
+                </label>
+                <label>
+                  Channel
+                  <select id="platformSelect">
+                    <option value="x">𝕏 X</option>
+                    <option value="bluesky">🦋 Bluesky</option>
+                    <option value="mastodon">🐘 Mastodon</option>
+                    <option value="telegram">✈️ Telegram</option>
+                    <option value="discord">💬 Discord</option>
+                    <option value="linkedin">💼 LinkedIn export</option>
+                    <option value="threads">🧵 Threads export</option>
+                    <option value="instagram">📸 Instagram export</option>
+                    <option value="facebook">👥 Facebook export</option>
+                    <option value="youtube">▶️ YouTube export</option>
+                    <option value="reddit">🤖 Reddit export</option>
+                    <option value="tiktok">🎵 TikTok export</option>
+                    <option value="x,bluesky,mastodon,telegram,discord">🌐 All live</option>
+                  </select>
+                </label>
+                <label class="check">
+                  <input id="dryRunInput" type="checkbox" checked />
+                  Dry run
+                </label>
+              </form>
+              <div class="button-grid">
+                <button id="generateBtn"   class="primary" type="button">⚡ Generate drafts</button>
+                <button id="onceBtn"       type="button">▶ Run once</button>
+                <button id="approveAllBtn" type="button">✓ Approve all</button>
+                <button id="publishBtn"    type="button">🚀 Publish approved</button>
+                <button id="startAutoBtn"  type="button">⏱ Start daily auto</button>
+                <button id="stopAutoBtn"   type="button">⏹ Stop auto</button>
+              </div>
+            </section>
+
+            <section class="log-panel" aria-live="polite">
+              <div class="panel-head compact">
+                <h2>// log</h2>
+                <button id="clearLogBtn" type="button">clear</button>
+              </div>
+              <pre id="logOutput">Ready.</pre>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- ── Tab: Posts ───────────────────────────────────────── -->
+        <div class="tab-panel" data-tab="posts">
+          <section class="draft-section">
+            <div class="section-head">
+              <h2>Posts</h2>
+              <div class="filters" role="group" aria-label="Draft filters">
+                <button class="filter active" data-filter="all"       type="button">All</button>
+                <button class="filter"        data-filter="draft"     type="button">Draft</button>
+                <button class="filter"        data-filter="approved"  type="button">Approved</button>
+                <button class="filter"        data-filter="published" type="button">Posted</button>
+              </div>
+            </div>
+            <div id="draftList" class="draft-list"></div>
+          </section>
+        </div>
+
+        <!-- ── Tab: Channels ────────────────────────────────────── -->
+        <div class="tab-panel" data-tab="channels">
+          <section class="channels" aria-label="Channels">
+            <article class="ch-x">
+              <span class="ch-icon">𝕏</span>
+              <strong>X</strong>
+              <span>Live posting with X API credentials.</span>
+            </article>
+            <article class="ch-bluesky">
+              <span class="ch-icon">🦋</span>
+              <strong>Bluesky</strong>
+              <span>Live posting with handle and app password.</span>
+            </article>
+            <article class="ch-mastodon">
+              <span class="ch-icon">🐘</span>
+              <strong>Mastodon</strong>
+              <span>Live posting to your selected instance.</span>
+            </article>
+            <article class="ch-telegram">
+              <span class="ch-icon">✈️</span>
+              <strong>Telegram</strong>
+              <span>Live posting to a bot chat or channel.</span>
+            </article>
+            <article class="ch-discord">
+              <span class="ch-icon">💬</span>
+              <strong>Discord</strong>
+              <span>Live posting via a channel webhook.</span>
+            </article>
+            <article class="ch-linkedin">
+              <span class="ch-icon">💼</span>
+              <strong>LinkedIn</strong>
+              <span>Manual export-ready copy for now.</span>
+            </article>
+            <article class="ch-threads">
+              <span class="ch-icon">🧵</span>
+              <strong>Threads</strong>
+              <span>Manual export for Meta approval-heavy posting.</span>
+            </article>
+            <article class="ch-instagram">
+              <span class="ch-icon">📸</span>
+              <strong>Instagram</strong>
+              <span>Caption-ready export for visual posts.</span>
+            </article>
+            <article class="ch-facebook">
+              <span class="ch-icon">👥</span>
+              <strong>Facebook</strong>
+              <span>Long-form page and community copy.</span>
+            </article>
+            <article class="ch-youtube">
+              <span class="ch-icon">▶️</span>
+              <strong>YouTube</strong>
+              <span>Community-post style copy.</span>
+            </article>
+            <article class="ch-reddit">
+              <span class="ch-icon">🤖</span>
+              <strong>Reddit</strong>
+              <span>Discussion-first post copy.</span>
+            </article>
+            <article class="ch-tiktok">
+              <span class="ch-icon">🎵</span>
+              <strong>TikTok</strong>
+              <span>Short caption and hashtag export.</span>
+            </article>
+          </section>
+        </div>
+
+        <!-- ── Tab: Settings ────────────────────────────────────── -->
+        <div class="tab-panel" data-tab="settings">
+          <section class="panel" aria-label="Settings">
+            <div class="panel-head">
+              <h2>⚙️ Settings</h2>
+              <button id="saveSettingsBtn" type="button">💾 Save settings</button>
+            </div>
+
+            <form id="settingsForm" class="settings-grid">
+
+              <div class="settings-section-label">AI &amp; Generation</div>
+              <label>
+                OpenAI API key
+                <input data-config="OPENAI_API_KEY" type="password" placeholder="Paste key or leave blank" autocomplete="off" />
+              </label>
+              <label>
+                Text model
+                <input data-config="OPENAI_TEXT_MODEL" type="text" />
+              </label>
+              <label>
+                Image model
+                <input data-config="OPENAI_IMAGE_MODEL" type="text" />
+              </label>
+              <label>
+                Image size
+                <input data-config="IMAGE_SIZE" type="text" />
+              </label>
+              <label>
+                Generate images
+                <select data-config="GENERATE_IMAGES">
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </select>
+              </label>
+
+              <div class="settings-section-label">𝕏 X (Twitter)</div>
+              <label>
+                App key
+                <input data-config="X_APP_KEY" type="password" placeholder="Paste key or leave blank" autocomplete="off" />
+              </label>
+              <label>
+                App secret
+                <input data-config="X_APP_SECRET" type="password" placeholder="Paste secret or leave blank" autocomplete="off" />
+              </label>
+              <label>
+                Access token
+                <input data-config="X_ACCESS_TOKEN" type="password" placeholder="Paste token or leave blank" autocomplete="off" />
+              </label>
+              <label>
+                Access secret
+                <input data-config="X_ACCESS_SECRET" type="password" placeholder="Paste secret or leave blank" autocomplete="off" />
+              </label>
+
+              <div class="settings-section-label">🦋 Bluesky</div>
+              <label>
+                Handle
+                <input data-config="BLUESKY_HANDLE" type="text" placeholder="you.bsky.social" autocomplete="off" />
+              </label>
+              <label>
+                App password
+                <input data-config="BLUESKY_APP_PASSWORD" type="password" placeholder="Paste app password or leave blank" autocomplete="off" />
+              </label>
+              <label>
+                Service URL
+                <input data-config="BLUESKY_SERVICE" type="text" />
+              </label>
+
+              <div class="settings-section-label">🐘 Mastodon</div>
+              <label>
+                Instance URL
+                <input data-config="MASTODON_INSTANCE_URL" type="url" placeholder="https://mastodon.social" autocomplete="off" />
+              </label>
+              <label>
+                Access token
+                <input data-config="MASTODON_ACCESS_TOKEN" type="password" placeholder="Paste token or leave blank" autocomplete="off" />
+              </label>
+              <label>
+                Visibility
+                <select data-config="MASTODON_VISIBILITY">
+                  <option value="public">Public</option>
+                  <option value="unlisted">Unlisted</option>
+                  <option value="private">Followers only</option>
+                </select>
+              </label>
+
+              <div class="settings-section-label">✈️ Telegram &amp; 💬 Discord</div>
+              <label>
+                Telegram bot token
+                <input data-config="TELEGRAM_BOT_TOKEN" type="password" placeholder="Paste bot token or leave blank" autocomplete="off" />
+              </label>
+              <label>
+                Telegram chat ID
+                <input data-config="TELEGRAM_CHAT_ID" type="text" placeholder="@channel or chat id" autocomplete="off" />
+              </label>
+              <label>
+                Discord webhook URL
+                <input data-config="DISCORD_WEBHOOK_URL" type="password" placeholder="Paste webhook URL or leave blank" autocomplete="off" />
+              </label>
+
+              <div class="settings-section-label">⏱ Scheduling &amp; Automation</div>
+              <label>
+                Posts per day
+                <input data-config="POSTS_PER_DAY" type="number" min="1" max="20" />
+              </label>
+              <label>
+                Start hour (0–23)
+                <input data-config="START_HOUR" type="number" min="0" max="23" />
+              </label>
+              <label>
+                End hour (1–24)
+                <input data-config="END_HOUR" type="number" min="1" max="24" />
+              </label>
+              <label>
+                Require approval
+                <select data-config="REQUIRE_APPROVAL">
+                  <option value="true">Yes — manual review</option>
+                  <option value="false">No — auto-approve</option>
+                </select>
+              </label>
+              <label>
+                Auto post
+                <select data-config="AUTO_POST">
+                  <option value="false">No — manual publish</option>
+                  <option value="true">Yes — auto publish</option>
+                </select>
+              </label>
+
+              <div class="settings-section-label">✍️ Content &amp; Voice</div>
+              <label class="full">
+                Target channels
+                <input data-config="TARGET_CHANNELS" type="text" placeholder="x,bluesky,mastodon,telegram,discord,…" />
+              </label>
+              <label class="full">
+                Brand voice
+                <input data-config="BRAND_VOICE" type="text" placeholder="Describe your tone and style…" />
+              </label>
+              <label class="full">
+                Topics
+                <textarea data-config="CONTENT_TOPICS" rows="2" placeholder="Comma-separated topics…"></textarea>
+              </label>
+              <label class="full">
+                Default hashtags
+                <input data-config="DEFAULT_HASHTAGS" type="text" placeholder="#ai #buildinpublic" />
+              </label>
+
+            </form>
+          </section>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Draft card template (cloned by app.js) -->
+    <template id="draftTemplate">
+      <article class="draft-card">
+        <div class="media-slot"></div>
+        <div class="draft-body">
+          <div class="draft-meta">
+            <span class="status-pill"></span>
+            <span class="topic"></span>
+            <span class="created"></span>
+          </div>
+          <textarea class="draft-text" rows="4"></textarea>
+          <input class="alt-input" type="text" placeholder="Alt text for image" />
+          <div class="platform-list"></div>
+          <div class="draft-actions">
+            <button class="save-btn"    type="button">Save</button>
+            <button class="approve-btn" type="button">✓ Approve</button>
+            <button class="publish-btn" type="button">🚀 Publish</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <!-- Tab switching (runs before app.js module) -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var navBtns = document.querySelectorAll('.nav-item[data-tab]');
+        var panels  = document.querySelectorAll('.tab-panel[data-tab]');
+        function showTab(name) {
+          navBtns.forEach(function(b) { b.classList.toggle('active', b.dataset.tab === name); });
+          panels.forEach(function(p)  { p.classList.toggle('active', p.dataset.tab === name); });
+        }
+        navBtns.forEach(function(b) { b.addEventListener('click', function() { showTab(b.dataset.tab); }); });
+      });
+    </script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
